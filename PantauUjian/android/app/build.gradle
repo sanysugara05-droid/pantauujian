@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'id.stikom.pantauujian'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'id.stikom.pantauujian'
+        minSdk 26
+        targetSdk 34
+        versionCode 5
+        versionName '2.1.1'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'   // pemindai QR (Apache 2.0)
+    // dibutuhkan pemindai saat berjalan (ContextCompat, ActivityCompat); tidak ikut terbawa otomatis
+    implementation 'androidx.core:core:1.12.0'
+    implementation 'androidx.fragment:fragment:1.6.2'
+    // Sejak Kotlin 1.8, jdk7/jdk8 sudah menyatu di kotlin-stdlib. Samakan versinya agar tidak ada kelas ganda.
+    constraints {
+        implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22') { because 'sudah bagian dari kotlin-stdlib' }
+        implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22') { because 'sudah bagian dari kotlin-stdlib' }
+    }
+}

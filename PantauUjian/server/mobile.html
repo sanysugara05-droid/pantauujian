@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4338ca">
+<title>PantauUjian</title>
+<style>
+:root{--bg:#f3f4fb;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e7eaf4;--soft:#f1f3fb;--p:#4f46e5;--p2:#7c3aed;
+--ok:#15803d;--okb:#dcfce7;--warn:#b45309;--warnb:#fef3c7;--bad:#b91c1c;--badb:#fee2e2;--off:#475569;--offb:#e2e8f0;--info:#1d4ed8;--infob:#dbeafe;
+--sh:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(30,27,75,.08)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}h1,h2,h3,p{margin:0}.muted{color:var(--muted)}.sm{font-size:13px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{min-height:100vh;min-height:100dvh;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.55}
+.btn.pri{border:0;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 10px 22px rgba(79,70,229,.35)}
+.btn.sm{width:auto;padding:8px 14px;border-radius:12px;font-size:13.5px}.btn.dng{color:var(--bad)}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px;margin:0 16px 14px}
+.card h3{font-size:15px;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.c-ok{background:var(--okb);color:var(--ok)}.c-warn{background:var(--warnb);color:var(--warn)}.c-bad{background:var(--badb);color:var(--bad)}.c-off{background:var(--offb);color:var(--off)}.c-info{background:var(--infob);color:var(--info)}
+.field{margin-bottom:14px}.field label{display:block;font-weight:600;font-size:13.5px;margin-bottom:6px}
+.inp{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;outline:none}.inp:focus{border-color:var(--p);box-shadow:0 0 0 4px rgba(79,70,229,.14)}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;padding:8px;color:var(--muted)}
+.err{background:var(--badb);color:var(--bad);padding:11px 13px;border-radius:12px;font-size:13.5px;margin-bottom:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);padding:4px;border-radius:14px;gap:4px;margin-bottom:20px}
+.seg button{border:0;background:none;padding:10px;border-radius:11px;font-weight:700;color:var(--muted)}.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+/* auth */
+.ahero{padding:calc(44px + env(safe-area-inset-top)) 24px 70px;color:#fff;text-align:center;background:linear-gradient(160deg,#3730a3,#6d28d9 65%,#a21caf);border-radius:0 0 36px 36px;position:relative;overflow:hidden}
+.ahero:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#38bdf8;filter:blur(70px);opacity:.45;right:-90px;top:-80px}
+.ahero>*{position:relative}.lg{width:68px;height:68px;border-radius:22px;margin:0 auto 14px;display:grid;place-items:center;background:rgba(255,255,255,.2);backdrop-filter:blur(6px)}
+.lg svg{width:34px;height:34px}.ahero h1{font-size:25px}.ahero p{opacity:.88;margin-top:6px;font-size:14px}
+.abox{margin:-40px 16px 0;position:relative}.abox .card{margin:0}
+/* home */
+.hero{padding:calc(20px + env(safe-area-inset-top)) 20px 64px;color:#fff;background:linear-gradient(160deg,#3730a3,#6d28d9 70%,#a21caf);border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#38bdf8;filter:blur(70px);opacity:.4;right:-80px;top:-90px}
+.hero .row{position:relative;display:flex;align-items:center;gap:12px}.av{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:19px;background:rgba(255,255,255,.22);flex:none}
+.hero h2{font-size:20px;line-height:1.2}.hero .row>div:nth-child(2){flex:1;min-width:0}.hero small{opacity:.85}
+.ibtn{border:0;background:rgba(255,255,255,.2);color:#fff;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
+.pull{margin-top:-40px;position:relative}
+.scan{display:grid;gap:12px}.scan .big{padding:18px;font-size:16px}.scan .big svg{width:24px;height:24px}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px}.or:before,.or:after{content:"";height:1px;flex:1;background:var(--line)}
+.manual{display:flex;gap:8px}.manual .inp{text-transform:uppercase;letter-spacing:.2em;font-weight:700;text-align:center}.manual .btn{width:auto;padding:0 20px}
+.chk{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.chk:first-of-type{border-top:0}
+.chk .ci{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}.chk div:nth-child(2){flex:1;min-width:0}.chk b{display:block;font-size:14px}
+.live{display:flex;align-items:center;gap:12px;color:#fff;background:linear-gradient(135deg,#059669,#10b981);border-radius:20px;padding:16px 18px;margin:0 16px 14px;box-shadow:0 10px 22px rgba(5,150,105,.3)}
+.live div{flex:1;min-width:0}.live b{display:block}.live button{border:0;background:#fff;color:#047857;font-weight:700;border-radius:12px;padding:9px 14px}
+.hi{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);cursor:pointer}.hi:first-of-type{border-top:0}
+.hi .t{flex:1;min-width:0}.hi .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hi .r{text-align:right;display:grid;gap:4px;justify-items:end}
+.em{text-align:center;padding:26px 10px;color:var(--muted)}.em .ill{width:60px;height:60px;border-radius:20px;background:var(--soft);display:grid;place-items:center;margin:0 auto 10px;color:var(--p)}
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:6px}.foot button{border:0;background:none;color:var(--p);font-weight:700;padding:4px}
+/* ujian */
+.uh{padding:calc(14px + env(safe-area-inset-top)) 16px 0;display:flex;align-items:center;gap:8px}
+.back{border:0;background:#fff;box-shadow:var(--sh);border-radius:14px;padding:10px 14px;display:flex;gap:6px;align-items:center;font-weight:600}
+.ut{padding:16px 20px 6px}.ut h1{font-size:23px;line-height:1.2}
+.panel{text-align:center;padding:30px 20px}.pi{width:112px;height:112px;border-radius:36px;margin:0 auto 18px;display:grid;place-items:center;position:relative}
+.pi svg{width:52px;height:52px}.panel h2{font-size:21px;margin-bottom:6px}.panel p{color:var(--muted);max-width:300px;margin:0 auto}
+.pi.ok{background:var(--okb);color:var(--ok)}.pi.warn{background:var(--warnb);color:var(--warn)}.pi.info{background:var(--infob);color:var(--info)}.pi.off{background:var(--offb);color:var(--off)}
+.pulse:after{content:"";position:absolute;inset:0;border-radius:36px;border:3px solid currentColor;animation:pu 1.8s infinite;opacity:0}
+@keyframes pu{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.45);opacity:0}}
+.sway svg{animation:sw 2s ease-in-out infinite}@keyframes sw{50%{transform:rotate(12deg) translateY(-3px)}}
+.cd{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;margin:16px 0 2px;letter-spacing:-.02em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 16px 14px}.stats>div{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:14px 8px;text-align:center}
+.stats b{display:block;font-size:22px}.stats span{font-size:12px;color:var(--muted)}
+.warnc{background:var(--warnb);color:var(--warn);border-radius:14px;padding:11px 14px;margin:0 16px 14px;font-size:13.5px;display:flex;gap:10px;align-items:center}
+.tips{display:grid;gap:10px}.tips div{display:flex;gap:12px;align-items:flex-start;font-size:14px}.tips svg{color:var(--p);margin-top:2px}
+.tl{display:grid;gap:8px;max-height:46vh;overflow:auto}.tli{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px;border-radius:14px;background:var(--soft)}
+/* sheet/toast */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.5);display:flex;align-items:flex-end;animation:fi .2s}.sh{background:#fff;width:100%;max-height:86vh;overflow:auto;border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));animation:up .25s}
+.grip{width:44px;height:5px;border-radius:9px;background:#d5d9e6;margin:0 auto 14px}.sh h2{font-size:20px}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fi{from{opacity:0}}
+.dlg{align-items:center;justify-content:center;padding:24px}.dlg .sh{border-radius:24px;width:100%;max-width:340px;padding:22px}
+#toasts{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;display:grid;gap:8px;pointer-events:none}
+.toast{background:#0f172a;color:#fff;padding:13px 16px;border-radius:14px;font-weight:600;box-shadow:var(--sh);animation:up .2s;text-align:center}.toast.bad{background:#b91c1c}
+.spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.boot{display:grid;place-items:center;min-height:100vh;color:var(--muted)}.boot .spin{border-color:#c7cbe6;border-top-color:var(--p);width:34px;height:34px}
+</style>
+</head>
+<body>
+<div id="app"><div class="boot"><div class="spin"></div></div></div>
+<div id="toasts"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const A=window.Android||null;
+const bridge=(f,...a)=>{try{return A&&typeof A[f]==='function'?A[f](...a):undefined}catch(e){return undefined}};
+const P={phone:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/>',qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M20 20h1M17 17v3"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3"/>',warn:'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/>',
+out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/>',
+back:'<path d="M15 18l-6-6 6-6"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/>',bat:'<rect x="1" y="6" width="18" height="12" rx="2"/><path d="M23 13v-2M6 10v4M10 10v4"/>',cam:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+power:'<path d="M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10"/>',wifi:'<path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/>',
+book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM20 17v5H6.5A2.5 2.5 0 0 1 4 19.5"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',hist:'<path d="M1 4v6h6M3.51 15a9 9 0 1 0 2.13-9.36L1 10M12 7v5l3 2"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'};
+const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}>${P[n]}</svg>`;
+const pad=n=>String(n).padStart(2,'0');const jam=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())};const jamD=ms=>jam(ms)+':'+pad(new Date(ms).getSeconds());
+const tgl=ms=>new Date(ms).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const hms=ms=>{ms=Math.max(0,Math.floor(ms/1000));const h=Math.floor(ms/3600),m=Math.floor(ms%3600/60),s=ms%60;return (h?pad(h)+':':'')+pad(m)+':'+pad(s)};
+const namaDepan=n=>{const k=String(n).replace(/,.*$/,'').split(/\s+/).filter(w=>w&&!/\.$/.test(w));return k[0]||String(n)};
+
+let token=ls.get('pm_token'),user=JSON.parse(ls.get('pm_user')||'null'),offset=0,S={v:'boot'},pending=null,pollT=null,secT=null,gen=0,riw=[],izin={},sheetOpen=false,monitorKode=null,sudahBerhenti=false;
+const nowS=()=>Date.now()+offset;
+async function api(path,body,diam){
+  let r;try{r=await fetch(path,{method:body===undefined?'GET':'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body===undefined?undefined:JSON.stringify(body)})}
+  catch(e){const x=new Error('Tidak dapat menghubungi server');x.status=0;throw x}
+  let d;try{d=await r.json()}catch(e){d={galat:'Respons tidak valid'}}
+  if(r.status===401&&token&&!diam){keluarLokal(true)}
+  if(!r.ok){const x=new Error(d.galat||'Gagal');x.status=r.status;throw x}
+  const ws=d.waktu_server||(d.ujian&&d.ujian.waktu_server);if(ws)offset=ws-Date.now();return d}
+function toast(m,t){const e=document.createElement('div');e.className='toast '+(t||'');e.textContent=m;$('#toasts').append(e);setTimeout(()=>e.remove(),t==='bad'?5000:3000)}
+const BH={berlangsung:['Berlangsung','ok'],dijadwalkan:['Terjadwal','info'],selesai:['Selesai','off']};
+const JN={dibuka:['Kunci dibuka','bad'],lama:['Layar menyala lama','bad'],singkat:['Menyala singkat','warn']};
+
+/* ---- sheet / dialog ---- */
+function bukaSheet(html,dlg){tutupSheet();const o=document.createElement('div');o.className='ov'+(dlg?' dlg':'');o.id='ov';o.innerHTML=`<div class="sh">${dlg?'':'<div class="grip"></div>'}${html}</div>`;
+  o.onclick=e=>{if(e.target===o)tutupSheet()};document.body.append(o);sheetOpen=true;return o}
+function tutupSheet(){const o=$('#ov');if(o)o.remove();sheetOpen=false}
+function tanya(judul,pesan,ok,bahaya){return new Promise(res=>{const o=bukaSheet(`<h2>${E(judul)}</h2><p class="muted" style="margin:8px 0 18px">${E(pesan)}</p><div style="display:grid;gap:8px"><button class="btn ${bahaya?'dng':'pri'}" data-r="1">${E(ok)}</button><button class="btn" data-r="0">Batal</button></div>`,true);
+  o.onclick=e=>{const b=e.target.closest('[data-r]');if(b||e.target===o){tutupSheet();res(b&&b.dataset.r==='1')}}})}
+
+/* ---- auth ---- */
+function authView(mode='masuk',galat=''){
+  S={v:'auth'};clearInterval(pollT);
+  $('#app').innerHTML=`<div class="ahero"><div class="lg">${ic('phone')}</div><h1>PantauUjian</h1><p>Masuk untuk bergabung di ujianmu</p></div>
+  <div class="abox"><form class="card" id="fa"><div class="seg"><button type="button" data-m="masuk" class="${mode==='masuk'?'on':''}">Masuk</button><button type="button" data-m="daftar" class="${mode==='daftar'?'on':''}">Buat akun</button></div>
+  ${galat?`<div class="err">${E(galat)}</div>`:''}
+  ${mode==='daftar'?'<div class="field"><label>Nama lengkap</label><input class="inp" name="nama" autocomplete="name" required maxlength="60" placeholder="Nama sesuai KTM"></div>':''}
+  <div class="field"><label>NIM</label><input class="inp" name="id" inputmode="numeric" autocomplete="username" required placeholder="mis. 2301001"></div>
+  <div class="field"><label>Kata sandi</label><div class="pw"><input class="inp" type="password" name="sandi" autocomplete="${mode==='masuk'?'current-password':'new-password'}" required minlength="6" placeholder="Minimal 6 karakter"><button type="button" id="se" aria-label="Tampilkan sandi">${ic('eye')}</button></div></div>
+  <button class="btn pri" style="margin-top:6px">${mode==='masuk'?'Masuk':'Buat akun dan masuk'}</button></form>
+  <p class="foot">Aplikasi ini hanya mencatat kapan layar menyala dan kunci dibuka. Isi HP tidak pernah dibaca.</p>
+  <p class="foot">Server: ${E(location.host)} ${A&&A.gantiServer?'<button id="gs">Ganti</button>':''}</p></div>`;
+  $$('[data-m]').forEach(b=>b.onclick=()=>authView(b.dataset.m));
+  $('#se').onclick=()=>{const i=$('[name=sandi]'),h=i.type==='password';i.type=h?'text':'password';$('#se').innerHTML=ic(h?'eyeoff':'eye')};
+  const g=$('#gs');if(g)g.onclick=()=>bridge('gantiServer');
+  $('#fa').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),b=$('#fa .pri');b.disabled=true;
+    try{const r=await api(mode==='masuk'?'/api/masuk':'/api/daftar',{...f,peran:'mahasiswa'},true);
+      if(r.pengguna.peran!=='mahasiswa'){token=null;throw new Error('Ini akun dosen. Dosen memakai dashboard di laptop.')}
+      token=r.token;user=r.pengguna;ls.set('pm_token',token);ls.set('pm_user',JSON.stringify(user));mulaiApp()}
+    catch(x){authView(mode,x.message)}}}
+function keluarLokal(diam){token=null;user=null;ls.del('pm_token');ls.del('pm_user');berhentiPantau();clearInterval(pollT);authView('masuk',diam?'Sesi berakhir, silakan masuk lagi.':'')}
+
+/* ---- home ---- */
+function bacaIzin(){try{izin=JSON.parse(bridge('izin')||'{}')}catch(e){izin={}}}
+function kesiapan(){
+  if(!A)return `<div class="card"><h3>Kesiapan perangkat</h3><div class="warnc" style="margin:0">${ic('warn')}<span>Halaman ini dibuka di browser. Untuk mengikuti ujian, buka lewat aplikasi PantauUjian di HP Android.</span></div></div>`;
+  const it=[['notif','bell','Notifikasi','Menampilkan status pemantauan'],['baterai','bat','Hemat baterai dimatikan','Agar pemantauan tidak dihentikan sistem'],['kamera','cam','Kamera','Hanya untuk memindai QR ujian']];
+  const ok=it.every(x=>izin[x[0]]);
+  return `<div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center">Kesiapan perangkat <span class="badge ${ok?'c-ok':'c-warn'}">${ok?'Siap':'Perlu diatur'}</span></h3>${it.map(([k,i,t,d])=>`<div class="chk"><div class="ci ${izin[k]?'c-ok':'c-warn'}">${ic(izin[k]?'check':i,18)}</div><div><b>${t}</b><span class="muted sm">${d}</span></div>${izin[k]?'':`<button class="btn sm" data-izin="${k}">Atur</button>`}</div>`).join('')}</div>`}
+function aktifKartu(){const a=riw.find(x=>x.aktif);return a?`<div class="live"><span class="pi" style="width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;margin:0;color:#fff">${ic('shield')}</span><div><b>${E(a.mata_kuliah)} sedang berjalan</b><span class="sm" style="opacity:.9">${E(a.kelas)} · ${E(BH[a.status][0])}</span></div><button data-lanjut="${a.kode}">Lanjutkan</button></div>`:''}
+function riwayatKartu(){return `<div class="card"><h3>Riwayat ujian</h3>${riw.length?riw.map(r=>{const [t,c]=BH[r.status];return `<div class="hi" data-det="${r.kode}"><div class="av" style="width:42px;height:42px;font-size:16px;border-radius:14px;background:var(--soft);color:var(--p)">${ic('book',20)}</div><div class="t"><b>${E(r.mata_kuliah)}</b><span class="muted sm">${E(r.kelas)}${r.judul?' · '+E(r.judul):''} · ${tgl(r.mulai)}</span></div><div class="r"><span class="badge c-${c}">${t}</span>${r.status==='selesai'||r.aktif?`<span class="sm" style="color:${r.pelanggaran?'var(--bad)':'var(--ok)'};font-weight:700">${r.pelanggaran?r.pelanggaran+' pelanggaran':'Aman'}</span>`:''}</div></div>`}).join('')
+  :`<div class="em"><div class="ill">${ic('hist',28)}</div><b>Belum ada riwayat</b><p class="sm">Ujian yang kamu ikuti akan muncul di sini.</p></div>`}</div>`}
+function homeView(){
+  S={v:'home'};clearInterval(pollT);gen++;bacaIzin();
+  $('#app').innerHTML=`<div class="hero"><div class="row"><div class="av">${E(user.nama.trim()[0].toUpperCase())}</div><div><h2>Halo, ${E(namaDepan(user.nama))}</h2><small>NIM ${E(user.uid)}</small></div><button class="ibtn" id="lo" aria-label="Keluar">${ic('out')}</button></div></div>
+  <div class="pull"><div id="hlive"></div>
+  <div class="card scan"><button class="btn pri big" id="pindai" ${A?'':'disabled'}>${ic('qr')}Pindai QR ujian</button><div class="or">atau masukkan kode</div>
+  <form class="manual" id="fm"><input class="inp" id="kode" maxlength="8" placeholder="KODE" autocomplete="off" autocapitalize="characters"><button class="btn pri" ${A?'':'disabled'}>Gabung</button></form></div>
+  <div id="hkes">${kesiapan()}</div><div id="hriw"></div>
+  <p class="foot">Server: ${E(location.host)} ${A&&A.gantiServer?'<button id="gs">Ganti</button>':''}</p></div>`;
+  $('#lo').onclick=async()=>{if(await tanya('Keluar dari akun?','Kamu perlu masuk lagi untuk ikut ujian.','Keluar',true)){try{await api('/api/keluar',{},true)}catch(e){}keluarLokal()}};
+  $('#pindai').onclick=pindai;$('#fm').onsubmit=e=>{e.preventDefault();const k=$('#kode').value.trim();if(k)gabungKode(k)};
+  const g=$('#gs');if(g)g.onclick=()=>bridge('gantiServer');
+  muatRiwayat();const my=gen;pollT=setInterval(()=>{if(my!==gen||S.v!=='home')return;bacaIzin();$('#hkes').innerHTML=kesiapan();muatRiwayat()},4000)}
+async function muatRiwayat(){try{const d=await api('/api/riwayat');if(S.v!=='home')return;riw=d.riwayat;$('#hriw').innerHTML=riwayatKartu();$('#hlive').innerHTML=aktifKartu()}catch(e){if(S.v==='home'&&!$('#hriw').innerHTML)$('#hriw').innerHTML=`<div class="card"><div class="warnc" style="margin:0">${ic('wifi')}<span>${E(e.message)}. Pastikan HP dan server di jaringan yang sama.</span></div></div>`}}
+document.addEventListener('click',async e=>{
+  const iz=e.target.closest('[data-izin]');if(iz){bridge('mintaIzin',iz.dataset.izin);return}
+  const l=e.target.closest('[data-lanjut]');if(l){lanjut(l.dataset.lanjut);return}
+  const d=e.target.closest('[data-det]');if(d){detailRiwayat(d.dataset.det);return}
+  const t=e.target.closest('[data-sheet]');if(t){if(t.dataset.sheet==='kejadian')sheetKejadian();else if(t.dataset.sheet==='tutup')tutupSheet()}});
+
+/* ---- QR / gabung ---- */
+function pindai(){if(!A)return;bacaIzin();if(!izin.kamera){bridge('mintaIzin','kamera');toast('Izinkan kamera untuk memindai QR');return}bridge('pindaiQR')}
+function urai(teks){teks=String(teks||'').trim();let m;
+  try{const u=new URL(teks);return {origin:u.origin,kode:(u.searchParams.get('kode')||'').toUpperCase(),server:u.pathname.replace(/\/$/,'')==='/gabung'&&!u.searchParams.get('kode')}}catch(e){}
+  if((m=teks.match(/^pantauujian:\/\/gabung\?(.*)$/i))){const q=new URLSearchParams(m[1]);return {origin:q.get('server')||'',kode:(q.get('kode')||'').toUpperCase(),server:!q.get('kode')}}
+  if(/^[A-Za-z0-9]{4,8}$/.test(teks))return {origin:location.origin,kode:teks.toUpperCase()};return null}
+window.hasilQR=teks=>{if(!teks)return;const r=urai(teks);
+  if(!r||(!r.kode&&!r.server)){toast('QR ini bukan QR PantauUjian','bad');return}
+  if(r.origin&&r.origin!==location.origin){if(A&&A.setServer){toast('Menghubungkan ke server baru…');bridge('setServer',r.origin,r.kode||'');return}toast('QR berasal dari server lain','bad');return}
+  if(r.server&&!r.kode){toast('Itu QR server. Pindai QR ujian dari dosen.','bad');return}
+  gabungKode(r.kode)};
+async function gabungKode(kode){
+  if(!A){toast('Buka lewat aplikasi PantauUjian untuk bergabung','bad');return}
+  const o=bukaSheet(`<div style="display:flex;gap:14px;align-items:center;padding:6px 0"><div class="spin" style="border-color:#c7cbe6;border-top-color:var(--p)"></div><b>Menggabungkan ke ujian…</b></div>`,true);
+  try{let inf={};try{inf=JSON.parse(bridge('info')||'{}')}catch(e){}
+    const r=await api('/api/gabung',{kode,perangkat:inf.perangkat||'',android:inf.android||''});tutupSheet();masukUjian(r.ujian.kode,r.token)}
+  catch(x){tutupSheet();toast(x.message,'bad')}}
+async function lanjut(kode){const r=riw.find(x=>x.kode===kode);if(r&&r.token)masukUjian(kode,r.token);else gabungKode(kode)}
+
+/* ---- ujian ---- */
+function masukUjian(kode,tok){monitorKode=kode;sudahBerhenti=false;bridge('mulaiPantau',location.origin,tok);ujianView(kode)}
+function berhentiPantau(){if(!sudahBerhenti){sudahBerhenti=true;bridge('berhenti')}monitorKode=null}
+let D=null;
+function ujianView(kode){
+  S={v:'ujian',kode};clearInterval(pollT);const my=++gen;D=null;
+  $('#app').innerHTML=`<div class="uh"><button class="back" id="bk">${ic('back',18)}Beranda</button><span style="flex:1"></span><span class="badge c-off" id="uc" style="display:none">${ic('wifi',14)} Mencoba tersambung…</span></div>
+  <div class="ut"><h1 id="ut1">Memuat…</h1><p class="muted" id="ut2"></p></div><div id="pn"></div><div id="ps"></div>
+  <div class="card"><h3>Selama ujian</h3><div class="tips"><div>${ic('power')}<span>Matikan layar HP dan letakkan di meja, jauh dari jangkauan.</span></div><div>${ic('lock')}<span>Jangan membuka kunci atau menyalakan layar sampai ujian selesai.</span></div><div>${ic('shield')}<span>Hanya waktu layar menyala dan kunci dibuka yang dicatat. Isi HP tidak dibaca.</span></div></div></div>`;
+  $('#bk').onclick=()=>{homeView()};
+  const muat=async()=>{try{const d=await api(`/api/ujian/${kode}/saya`);if(my!==gen)return;$('#uc').style.display='none';D=d;gambar()}catch(e){if(my!==gen)return;if(e.status===404){toast('Ujian tidak ditemukan','bad');homeView();return}$('#uc').style.display=''}};
+  muat();pollT=setInterval(muat,2000)}
+function fase(d){if(d.selesai||d.ujian.status==='selesai')return 'selesai';if(d.ujian.status==='dijadwalkan')return 'menunggu';return d.siap?'aktif':'matikan'}
+function gambar(){const d=D,u=d.ujian,f=fase(d);
+  $('#ut1').textContent=u.mata_kuliah;$('#ut2').textContent=`${u.kelas}${u.judul?' · '+u.judul:''} · ${u.dosen}`;
+  let p='';
+  if(f==='selesai'){const manual=d.selesai&&u.status!=='selesai';berhentiPantau();
+    p=`<div class="card panel"><div class="pi off">${ic('check')}</div><h2>${manual?'Ditandai selesai oleh pengawas':'Ujian selesai'}</h2><p>Pemantauan di HP ini sudah berhenti. Kamu boleh menyalakan HP.</p><button class="btn pri" style="margin-top:20px" id="sl">Kembali ke beranda</button></div>`}
+  else if(f==='menunggu')p=`<div class="card panel"><div class="pi info">${ic('clock')}</div><h2>Menunggu ujian dimulai</h2><p>Mulai pukul ${jam(u.mulai)}. Kamu sudah terdaftar di ujian ini.</p><div class="cd" data-cd="${u.mulai}" style="color:var(--info)"></div><span class="muted sm">menuju mulai</span></div>`;
+  else if(f==='matikan')p=`<div class="card panel"><div class="pi warn sway">${ic('phone')}</div><h2>Matikan layar HP sekarang</h2><p>Pemantauan dimulai setelah layar dimatikan. Tekan tombol daya satu kali lalu letakkan HP.</p></div>`;
+  else p=`<div class="card panel"><div class="pi ok pulse">${ic('shield')}</div><h2>Pemantauan aktif</h2><p>Biarkan layar tetap mati sampai ujian selesai.</p><div class="cd" data-cd="${u.selesai}" style="color:var(--ok)"></div><span class="muted sm">sisa waktu</span></div>`;
+  $('#pn').innerHTML=p;const sl=$('#sl');if(sl)sl.onclick=homeView;
+  const warn=d.putus>0&&f==='aktif'?`<div class="warnc">${ic('wifi')}<span>Koneksi ke server sempat terputus ${d.putus}×. Data tetap tersimpan di HP dan dikirim ulang.</span></div>`:'';
+  $('#ps').innerHTML=(f==='aktif'||f==='selesai'||d.kejadian.length?`<div class="stats"><div><b>${d.kejadian.length}</b><span>Layar menyala</span></div><div><b style="color:${d.pelanggaran?'var(--bad)':'var(--ok)'}">${d.pelanggaran}</b><span>Pelanggaran</span></div><div><b>${u.batas}s</b><span>Batas durasi</span></div></div>
+  <div style="margin:0 16px 14px"><button class="btn" data-sheet="kejadian">Lihat catatan layarku</button></div>`:'')+warn;tick()}
+function tick(){$$('[data-cd]').forEach(e=>{e.textContent=hms(+e.dataset.cd-nowS())})}
+setInterval(tick,1000);
+function sheetKejadian(d=D,judul){if(!d)return;const ev=[...d.kejadian].reverse();
+  bukaSheet(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2>${E(judul||'Catatan layarku')}</h2><button class="ibtn" style="background:var(--soft);color:var(--ink)" data-sheet="tutup">${ic('x')}</button></div>
+  <p class="muted sm" style="margin-bottom:12px">Hanya durasi layar menyala yang dicatat. Menyala singkat (≤ ${d.ujian.batas} detik) tidak dihitung pelanggaran, tetapi 3 kali dalam 5 menit memberi peringatan ke pengawas.</p>
+  <div class="tl">${ev.length?ev.map(k=>{const [t,c]=JN[k.jenis];return `<div class="tli"><span><b>${jamD(k.mulai)}</b> · ${k.detik} detik</span><span class="badge c-${c}">${t}</span></div>`}).join(''):'<div class="em"><b>Tidak ada catatan</b><p class="sm">Layar tidak pernah menyala selama ujian.</p></div>'}</div>`)}
+async function detailRiwayat(kode){try{const d=await api(`/api/ujian/${kode}/saya`);const u=d.ujian,[t,c]=BH[u.status];
+  const o=bukaSheet(`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px"><div><h2>${E(u.mata_kuliah)}</h2><p class="muted sm">${E(u.kelas)}${u.judul?' · '+E(u.judul):''}<br>${tgl(u.mulai)}, ${jam(u.mulai)}–${jam(u.selesai)} · ${E(u.dosen)}</p></div><span class="badge c-${c}">${t}</span></div>
+  <div class="stats" style="margin:0 0 12px"><div><b>${d.kejadian.length}</b><span>Layar menyala</span></div><div><b style="color:${d.pelanggaran?'var(--bad)':'var(--ok)'}">${d.pelanggaran}</b><span>Pelanggaran</span></div><div><b>${d.putus}</b><span>Putus koneksi</span></div></div>
+  <div class="tl">${d.kejadian.length?[...d.kejadian].reverse().map(k=>{const [tt,cc]=JN[k.jenis];return `<div class="tli"><span><b>${jamD(k.mulai)}</b> · ${k.detik} detik</span><span class="badge c-${cc}">${tt}</span></div>`}).join(''):'<div class="em"><b>Tidak ada catatan layar</b></div>'}</div>
+  <div style="display:grid;gap:8px;margin-top:14px">${u.status!=='selesai'&&!d.selesai?`<button class="btn pri" data-lanjut="${u.kode}">Lanjutkan ujian</button>`:''}<button class="btn" data-sheet="tutup">Tutup</button></div>`);
+  o.addEventListener('click',e=>{if(e.target.closest('[data-lanjut]'))tutupSheet()})}catch(e){toast(e.message,'bad')}}
+
+/* ---- jembatan dari aplikasi ---- */
+window.galatNative=m=>toast(m,'bad');
+window.tombolKembali=()=>{if(sheetOpen){tutupSheet();return true}if(S.v==='ujian'){homeView();return true}if(S.v==='auth'&&$('[data-m=daftar].on')){authView('masuk');return true}return false};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.v==='home'){bacaIzin();const k=$('#hkes');if(k)k.innerHTML=kesiapan()}});
+
+/* ---- mulai ---- */
+function bersihkanUrl(){try{const u=new URL(location.href);if(u.searchParams.has('kode')){u.searchParams.delete('kode');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}}
+async function mulaiApp(){
+  try{await api('/api/info',undefined,true)}catch(e){
+    $('#app').innerHTML=`<div class="ahero"><div class="lg">${ic('wifi')}</div><h1>Server tidak terjangkau</h1><p>${E(location.host)}</p></div><div class="abox"><div class="card"><p class="muted" style="margin-bottom:14px">Pastikan HP dan laptop dosen berada di Wi-Fi yang sama dan server sedang berjalan.</p><button class="btn pri" id="rt">Coba lagi</button>${A&&A.gantiServer?'<button class="btn" id="gs" style="margin-top:10px">Ganti server</button>':''}</div></div>`;
+    $('#rt').onclick=mulaiApp;const g=$('#gs');if(g)g.onclick=()=>bridge('gantiServer');return}
+  if(token){try{const p=await api('/api/saya',undefined,true);if(p.peran!=='mahasiswa')throw 0;user=p;ls.set('pm_user',JSON.stringify(user))}catch(e){if(e&&e.status===0){/* offline: tetap lanjut */}else{token=null;ls.del('pm_token')}}}
+  if(!token){authView();return}
+  const kode=pending;pending=null;
+  if(kode){homeView();gabungKode(kode);return}
+  // lanjutkan ujian yang sedang berjalan
+  try{const d=await api('/api/riwayat');riw=d.riwayat;const a=riw.find(x=>x.aktif);if(a&&a.token){masukUjian(a.kode,a.token);return}}catch(e){}
+  homeView()}
+(function(){try{const q=new URL(location.href).searchParams.get('kode');if(q&&/^[A-Za-z0-9]{4,8}$/.test(q))pending=q.toUpperCase()}catch(e){}bersihkanUrl();mulaiApp()})();
+</script>
+</body></html>

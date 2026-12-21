@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PantauUjian</title>
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e7eaf4;--p:#4f46e5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f3f4fb;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{padding:52px 24px 76px;color:#fff;text-align:center;background:linear-gradient(160deg,#3730a3,#6d28d9 65%,#a21caf);border-radius:0 0 36px 36px}
+.lg{width:72px;height:72px;border-radius:24px;margin:0 auto 14px;display:grid;place-items:center;background:rgba(255,255,255,.2)}
+.lg svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{margin:0;font-size:24px}.hero p{margin:6px 0 0;opacity:.88;font-size:14px}
+.card{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(30,27,75,.1);padding:20px;margin:-44px 16px 16px;position:relative}
+.step{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}.n{width:28px;height:28px;border-radius:10px;background:#eef0ff;color:var(--p);font-weight:800;display:grid;place-items:center;flex:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border-radius:16px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;margin-top:10px}
+.btn.pri{border:0;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 10px 22px rgba(79,70,229,.35)}
+.btn:active{transform:scale(.98)}.inp{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);font:inherit;margin-top:10px;outline:none}.inp:focus{border-color:var(--p)}
+.err{background:#fee2e2;color:#b91c1c;padding:11px 13px;border-radius:12px;font-size:13.5px;margin-top:12px}.m{color:var(--muted);font-size:13px}
+a.t{color:var(--p);font-weight:700;background:none;border:0;font:inherit;padding:10px 0 0;display:block;margin:0 auto}
+#toast{position:fixed;left:16px;right:16px;bottom:24px;background:#0f172a;color:#fff;padding:13px;border-radius:14px;text-align:center;font-weight:600;display:none}
+</style></head><body>
+<div class="hero"><div class="lg"><svg viewBox="0 0 24 24" id="ik"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg></div><h1 id="jd">Hubungkan ke server ujian</h1><p id="sb">Cukup satu kali, lalu tidak perlu mengetik alamat lagi</p></div>
+<div class="card" id="c"></div><div id="toast"></div>
+<script>
+const A=window.Android,q=new URLSearchParams(location.search),galat=q.get('galat')==='1',srv=q.get('server')||'';
+const $=s=>document.querySelector(s);const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
+function setup(){
+  $('#jd').textContent='Hubungkan ke server ujian';$('#sb').textContent='Cukup satu kali, lalu tidak perlu mengetik alamat lagi';
+  $('#c').innerHTML=`<div class="step"><div class="n">1</div><div>Minta dosen membuka dashboard di laptop.</div></div>
+  <div class="step"><div class="n">2</div><div>Di dashboard, pilih <b>Hubungkan aplikasi</b> sehingga muncul kode QR.</div></div>
+  <div class="step"><div class="n">3</div><div>Tekan tombol di bawah lalu arahkan kamera ke QR tersebut.</div></div>
+  <button class="btn pri" id="pi">Pindai QR server</button><button class="btn" id="mn">Masukkan alamat manual</button>
+  <div id="mf" style="display:none"><input class="inp" id="al" placeholder="mis. 192.168.1.4:8000" inputmode="url" autocapitalize="off" autocomplete="off"><button class="btn pri" id="ok">Hubungkan</button></div>`;
+  $('#pi').onclick=()=>{if(!A)return toast('Buka lewat aplikasi PantauUjian');try{const z=JSON.parse(A.izin());if(!z.kamera){A.mintaIzin('kamera');toast('Izinkan kamera untuk memindai QR');return}}catch(e){}A.pindaiQR()};
+  $('#mn').onclick=()=>{$('#mf').style.display='block';$('#mn').style.display='none';$('#al').focus()};
+  $('#ok').onclick=()=>{let v=$('#al').value.trim().replace(/\/+$/,'');if(!v)return;if(!/^https?:\/\//i.test(v))v='http://'+v;if(!/^https?:\/\/[A-Za-z0-9.\-]+(:\d{1,5})?$/.test(v))return toast('Alamat tidak valid');A&&A.setServer(v,'')}}
+function gagal(){
+  $('#jd').textContent='Server tidak terjangkau';$('#sb').textContent=srv;
+  $('#ik').innerHTML='<path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/>';
+  $('#c').innerHTML=`<p style="margin-top:0"><b>Periksa hal berikut</b></p><div class="step"><div class="n">1</div><div>HP dan laptop dosen memakai Wi-Fi yang sama.</div></div>
+  <div class="step"><div class="n">2</div><div>Server di laptop masih berjalan (jendela terminal terbuka).</div></div><div class="step"><div class="n">3</div><div>Firewall laptop mengizinkan koneksi masuk di port server.</div></div>
+  <div class="step"><div class="n">4</div><div>Alamat benar. Coba buka alamat itu di Chrome HP: harus muncul halaman login.</div></div>
+  <button class="btn pri" id="ul">Coba lagi</button><button class="btn" id="gs">Ganti server</button>`;
+  $('#ul').onclick=()=>A&&A.muatUlang();$('#gs').onclick=()=>{history.replaceState(null,'','mulai.html');setup()}}
+window.hasilQR=teks=>{if(!teks)return;let u;try{u=new URL(teks)}catch(e){return toast('Itu bukan QR PantauUjian')}
+  if(!/^https?:$/.test(u.protocol)||!/^\/gabung\/?$/.test(u.pathname))return toast('Itu bukan QR PantauUjian');
+  A.setServer(u.origin,(u.searchParams.get('kode')||'').toUpperCase())};
+function crash(){
+  $('#jd').textContent='Aplikasi sempat berhenti';$('#sb').textContent='Foto layar ini lalu kirim ke pengembang';
+  let t='';try{t=A.galatTerakhir()}catch(e){}
+  $('#c').innerHTML=`<pre style="white-space:pre-wrap;word-break:break-all;font-size:10.5px;line-height:1.4;max-height:50vh;overflow:auto;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;margin:0">${E(t||'(tidak ada catatan)')}</pre><button class="btn pri" id="lj">Lanjutkan</button>`;
+  $('#lj').onclick=()=>{try{A.hapusGalat()}catch(e){}A&&A.muatUlang()}}
+window.galatNative=m=>toast(m);
+window.tombolKembali=()=>false;
+q.get('crash')==='1'?crash():galat?gagal():setup();
+</script></body></html>

@@ -7,4 +7,4 @@ Naskah: *Rancang Bangun Sistem Pemantauan Penggunaan Ponsel Saat Ujian Berbasis 
 - `data/kejadian_diketahui_2026-12-21.csv` : 5 dari 7 kejadian yang durasinya terbaca di garis waktu dashboard. Dua kejadian lain (durasi 3–5 detik) tidak terlihat pada tangkapan layar, sehingga tidak dicantumkan.
 - `data/tangkapan_layar/` : tangkapan layar sesi uji.
 
-Catatan: satu peserta (penulis), satu ponsel (vivo V2149, Android 11), satu sesi 5 menit, batas 5 detik. Label pengamat belum diisi, jadi precision dan recall belum dihitung.
+Catatan: satu ponsel (vivo V2149, Android 11), satu sesi 5 menit, batas 5 detik. Label pengamat belum diisi, jadi precision dan recall belum dihitung.
